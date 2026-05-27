@@ -1,4 +1,4 @@
-## Getting started
+# About ProtoJam
 
 ProtoJam is a collection of commonly used systems and helpers designed to bring your game to life as quickly as possible. Settings, save data, background loading, and more are all handled by ProtoJam so you can focus on the core of your game.
 
