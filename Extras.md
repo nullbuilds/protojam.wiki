@@ -45,6 +45,6 @@ Bobbing collectable objects up and down has been a common trope in games for dec
 
 Simply add a `SineBob3D` to your scene, set the **target** node to whatever object you want to bob, and configure the **speed** and **amplitude** to your liking. Adjusting the **phase_shift** will control how out-of-phase adjacent target nodes are. It is recommended to place all visual components of a pickup under a `Node3D` and target that rather than targeting the root node.
 
-<img width="1280" height="533" alt="sine-bob-config" src="https://github.com/user-attachments/assets/135f131a-95ae-4bbf-9238-6721a73b0172" />
+<img width="960" height="399" alt="sine-bob-config" src="https://github.com/user-attachments/assets/135f131a-95ae-4bbf-9238-6721a73b0172" />
 
 <img width="256" height="224" alt="sine-bob-3d" src="https://github.com/user-attachments/assets/170f3280-35b7-4a95-865c-04b046261c83" />
