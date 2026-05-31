@@ -1,1 +1,30 @@
 🚧 WIP
+
+* BaseUtils
+  * get_or_create
+  * filterd
+  * remove_all
+* NodeUtils
+  * quit_gracefully
+  * get_tree
+  * connect_descendant_signal
+  * focus_first_available
+* PhysicsUtils
+  * is_on_floor
+* RandomUtils
+  * pick_random
+* TimeUtils
+  * framerate_aware_lerp_weight
+  * minutes_to_millis
+  * seconds_to_millis
+  * minutes_to_centis
+  * seconds_to_centis
+  * millis_to_centis
+  * millis_to_minutes
+  * millis_to_seconds
+  * centis_to_minutes
+  * centis_to_seconds
+  * format_stopwatch
+
+* Memoizer
+* ObservableDictionary
