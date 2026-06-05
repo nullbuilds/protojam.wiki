@@ -61,8 +61,67 @@ The `from_raw` implementation must accept the same type `to_raw` returned; furth
 
 ## When to call `emit_value_changed`
 
-🚧 WIP
+The `value_changed` signal will be emitted automatically when `AbstractSetting.set_value(value)` is called, when `AbstractSetting.setting_key` is changed, and when `SettingsManager` loads a new value for the setting; however, there are situations where you must manually call  `AbstractSetting.emit_value_changed()` to emit the signal. The general rule is it should be called any time your setting does something outside of `from_value` that will cause `from_value` to return a different value for the same input (though you should try to avoid calling it unnecessarily).
+
+In practice, this typically means you should call the function for two conditions:
+
+* When the setting is currently at its default value and the default changes
+* When the setting's constraints have changed and the current value must be adjusted to conform
+
+> [!IMPORTANT]
+> This should _NOT_ be called from within `from_raw` itself as ProtoJam will always emit `value_changed` after `from_raw` is invoked.
+
+> [!NOTE]
+> If the above section makes your head spin, don't worry. Take a look at the examples below or the sources for the provided setting implementations for help.
+> 
+> If you're still unsure, it's generally better to err on the side of caution and call `emit_value_changed` even when value wouldn't be different to ensure everything depending on the setting always gets updated. The worst that can happen by calling this function excessively is causing logic dependent on the `value_changed` signal to get invoked more than necessary.
 
 # Examples
+
+## Example 1 - Loading settings
+
+This example demonstrates loading saved settings from the main scene.
+
+**main.gd**
+
+```gdscript
+class_name Main
+extends Node
+
+func _ready() -> void:
+	var settings_error: Error = SettingsManager.load_settings()
+	if Error.OK != settings_error:
+		# Failing to load settings isn't a critical error as the defaults will still exist but it should be logged for debugging
+		push_error("Failed to load settings; error code %d" % settings_error)
+```
+
+## Example 2 - Saving settings
+
+This example demonstrates saving the current settings from a settings menu scene.
+
+**settings_menu.gd**
+
+```gdscript
+class_name SettingsMenu
+extends CanvasItem
+
+# A reference to the button in your scene to trigger saving
+@onready var _save_button: Button = %SaveButton
+
+func _ready() -> void:
+	_save_button.pressed.connect(_on_save_pressed)
+
+
+func _on_save_pressed() -> void:
+	var settings_error: Error = SettingsManager.save_settings()
+	if Error.OK != settings_error:
+		OS.alert("Unable to save settings; error code %d" % settings_error)
+```
+
+## Example 3 - Custom setting type
+
+🚧 WIP
+
+## Example 4 - Custom setting control
 
 🚧 WIP
