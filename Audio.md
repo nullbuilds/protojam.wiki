@@ -31,7 +31,7 @@ To make integration with the `AudioManager`'s music system more convenient, the 
 
 # Examples
 
-## AudioManager setup
+## Example 1 - Initializing the manager
 
 This example showcases the typical setup process of the `AudioManager` from the main scene.
 
@@ -67,7 +67,7 @@ func _ready() -> void:
 	AudioManager.set_music_fade_beats(2.0)
 ```
 
-## Changing music tracks with code
+## Example 2 - Changing music tracks with code
 
 This example demonstrates how to change the global music track with code.
 
