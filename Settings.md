@@ -103,7 +103,7 @@ This example demonstrates saving the current settings from a settings menu scene
 
 ```gdscript
 class_name SettingsMenu
-extends CanvasItem
+extends PanelContainer
 
 # A reference to the button in your scene to trigger saving
 @onready var _save_button: Button = %SaveButton
@@ -120,8 +120,117 @@ func _on_save_pressed() -> void:
 
 ## Example 3 - Custom setting type
 
-🚧 WIP
+This example demonstrates a custom enum setting whose value will be serialized to a string when saving.
+
+**my_enum_setting.gd**
+
+```gdscript
+class_name MyEnumSetting
+extends AbstractSetting
+## A setting limited to the values of an enum.
+
+## The enum representing the valid options for the setting.
+enum MyEnum {
+	OPTION_1,
+	OPTION_2,
+	OPTION_3,
+}
+
+## The default value of the setting.
+@export var default_value: MyEnum = MyEnum.OPTION_1:
+	set(value):
+		# Don't do anything if the value didn't change
+		if value == default_value:
+			return
+		
+		# Get the current value before applying the new default
+		var old_value: bool = get_value()
+		
+		# Update the default and fetch the new value
+		default_value = value
+		var new_value: bool = get_value()
+
+		# Indicate the resource itself has changed
+		emit_changed()
+		
+		# If the values before and after changing the default are different then we know it caused a change, emit a value changed signal
+		if old_value != new_value:
+			emit_value_changed()
+
+
+## Required to extend AbstractSetting, converts the serialized value back into an enum 
+func from_raw(value: Variant) -> Variant:
+	# Ensure the serialized value is not null and is a valid enum string
+	if null != value and value is String and MyEnum.has(value):
+		return MyEnum.get(value)
+
+	return default_value
+
+
+## Required to extend AbstractSetting, converts the enum into a string for serialization
+func to_raw(value: Variant) -> Variant:
+	# Since value is untyped, verify it is MyEnum before attempting to string-ify it
+	if value == null or value is not MyEnum:
+		# Use the default if value is invalid
+		value = default_value
+
+	return MyEnum.keys()[value]
+```
 
 ## Example 4 - Custom setting control
 
-🚧 WIP
+This example demonstrates a UI slider control for a `RangeSetting`.
+
+**setting_slider.gd**
+
+```gdscript
+class_name SettingSlider
+extends HSlider
+## A custom slider for RangeSettings.
+
+## The setting to control.
+@export var setting: RangeSetting = null:
+	set(new_setting):
+		# Disconnect signals from the old setting (if connected)
+		if null != setting:
+			if setting.value_changed.is_connected(_on_setting_value_changed):
+				setting.value_changed.disconnect(_on_setting_value_changed)
+			
+			if setting.changed.is_connected(_on_setting_changed):
+				setting.changed.disconnect(_on_setting_changed)
+		
+		# Update setting and connect signals to watch for changes
+		setting = new_setting
+		if null != setting:
+			_configure_slider()
+			setting.value_changed.connect(_on_setting_value_changed)
+			setting.changed.connect(_on_setting_changed)
+
+
+func _ready() -> void:
+	value_changed.connect(_on_slider_value_changed)
+
+
+func _configure_slider() -> void:
+	# Configure the slider to match the setting's configuration
+	min_value = setting.min_value
+	step = setting.step_value
+	max_value = setting.max_value
+	value = setting.get_value()
+
+
+func _on_slider_value_changed(value: float) -> void:
+	# If the slider value changes, update the setting value
+	if null != setting:
+		setting.set_value(value)
+
+
+func _on_setting_value_changed(setting_value: Variant) -> void:
+	# If the setting value changes, update the slider value
+	value = setting_value
+
+
+func _on_setting_changed() -> void:
+	# If the setting has changed, reconfigure the slider
+	_configure_slider()
+```
