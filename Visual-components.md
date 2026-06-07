@@ -1,6 +1,6 @@
 # Introduction
 
-ProtoJam includes several additional nodes and resources not related to any larger system intended to aid development of games.
+While ProtoJam is not an asset library, it does include a small collection of visual resources and custom nodes to help you build your game faster.
 
 # Prototyping materials
 
@@ -39,7 +39,7 @@ To create custom grids, make a `ShaderMaterial` with `checkerboard_shader` as it
 
 <img width="765" height="615" alt="custom" src="https://github.com/user-attachments/assets/aefc94db-c531-4926-a5a6-1e026c64d8bd" />
 
-# Item bob
+# Item bob component
 
 Bobbing collectable objects up and down has been a common trope in games for decades. While not complicated to implement, doing so without causing adjacent items to bob in sync can be tedious. ProtoJam provides a custom `SineBob3D` component which can be used to bob a target `Node3D` without the hassle.
 
