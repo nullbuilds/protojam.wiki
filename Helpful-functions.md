@@ -64,43 +64,135 @@ print(CollectionUtils.remove_all(a, b))
 
 # Using NodeUtils
 
-🚧 WIP
+`NodeUtils` provides functions relating to or requiring a node to function.
 
 ## `connect_descendant_signal(node, type, signal_name, callable, flags)`
 
-🚧 WIP
+This function serves as an alternative to the signal busses used by many Godot games. Rather than declaring signals on a shared object and allowing anything to connect and emit them, this function allows allows individual nodes to declare signals locally while a parent elsewhere in the tree searches and connects to them.
+
+The typical implementation will have players, objectives, enemies, or other noteworthy objects declare and emit their own signals as such:
+
+**player.gd**
+
+```gdscript
+class_name Player
+extends CharacterBody3D
+
+signal killed()
+
+# ...
+
+func _on_killed() -> void:
+	killed.emit()
+```
+
+Elsewhere (typically higher in the tree), a game state class would load the level containing these noteworthy objects, add them to the tree, and connect their signals:
+
+**game.gd**
+
+```gdscript
+class_name Game
+extends Node
+
+func _load_level() -> void:
+	# The level scene contains players, objectives, etc within it
+	var level: Node = _LEVEL_SCENE.instantiate()
+	add_child(level)
+	
+	# Find all child nodes of type "Player" and connect their "killed" signal to game's _lose_game function
+	NodeUtils.connect_descendant_signal(self, "Player", "killed", _lose_game, CONNECT_ONE_SHOT)
+
+
+func _lose_game() -> void:
+	# ...
+```
 
 ## `free_all_children(node)`
 
-🚧 WIP
+This function simply executes `Node.queue_free()` on all children of the given node (including internal children).
 
 ## `focus_first_available(node)`
 
-🚧 WIP
+To navigate game UIs using a gamepad or keyboard, at least one control node must be active. When no control nodes are active, the built-in UI navigation features of Godot will not work. While activity can be manually set, it's not uncommon for the active node to be freed, disabled, or otherwise changed in a way that makes it inactive thus breaking the UI navigation.
+
+This function provides a convenient fallback to re-establish an active control by finding the first activate-able node and making it active. Users are highly recommended to call this function on the parent of a game UI every time a state change has occurred (ex changing screens).
 
 ## `get_tree()`
 
-🚧 WIP
+There are rare circumstances where a class outside the scene tree needs to acquire the tree (for example, to quit the game). In these cases, this function can be used to get a reference to the scene tree.
+
+Unlike `Node.get_tree()`, this function can be called from anywhere including resources, nodes not yet added to the tree, and any other class.
+
+> [!CAUTION]
+> Accessing the scene tree from outside it does carry risk and can lead to unmanageable code. Use sparingly.
 
 ## `quit_gracefully(exit_code)`
 
-🚧 WIP
+When most developers want to exit the game, they call `SceneTree.quit()`; however, this method is not always desirable as it stops executing the scene tree immediately and does provide any mechanism for nodes or other classes to perform final actions before the game closes (like saving the game). Furthermore, calling `quit` from a web export will typically crash the game.
+
+As an alternative, `NodeUtils.quit_gracefully(exit_code)` propagates the `NOTIFICATION_WM_CLOSE_REQUEST` notification to all nodes in the tree allowing them to undertake any final operations before the game is exited; additionally, calling this function from a web export will have no effect so the game does not crash.
+
+A typical implementation will have `quit_gracefully` called from a UI element while some other part of the game listens for `NOTIFICATION_WM_CLOSE_REQUEST` to perform cleanup as such:
+
+**main_menu.gd**
+
+```gdscript
+class_name MainMenu
+extends Node
+
+@onready var _quit_button: Button = %QuitButton
+
+func _ready() -> void:
+	_quit_button.pressed.connect(NodeUtils.quit_gracefully)
+```
+
+**main.gd**
+
+```gdscript
+class_name Main
+extends Node
+
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_WM_CLOSE_REQUEST:
+			SettingsManager.save_settings()
+```
 
 # Using PhysicsUtils
 
-🚧 WIP
+`PhysicsUtils` provides functions for dealing with physics bodies.
 
 ## `is_on_floor(max_floor_angle, state)`
 
-🚧 WIP
+This function provides similar functionality to `CharacterBody3D.is_on_floor` for `RigidBody3D` nodes.
+
+```gdscript
+class_name Ball
+extends RigidBody3D
+
+func _ready() -> void:
+	# Required for PhysicsUtils.is_on_floor to work, the number of reported contacts
+	# required depends on how many bodies you expect to be touching the body at any given time.
+	contact_monitor = true
+	max_contacts_reported = 16
+
+
+func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
+	print(PhysicsUtils.is_on_floor(deg_to_rad(45.0), state))
+```
+
+> [!IMPORTANT]
+> This function is experimental and has not been thoroughly tested.
+> 
+> Users are **strongly** encouraged to use a `CharacterBody3D` if they need floor detection as it is almost always easier to make a `CharacterBody3D` behave like a `RigidBody3D` than it is to make a `RigidBody3D` behave like a `CharacterBody3D`.
 
 # Using RandomUtils
 
-🚧 WIP
+This class provides various utilities for dealing with random numbers.
 
 ## `pick_random(rng, array)`
 
-🚧 WIP
+Performs the same function as `Array.pick_random()` but allows you to specify the `RandomNumberGenerator` used. This is helpful if your game requires determinism from a set random seed.
 
 # Using TimeUtils
 
