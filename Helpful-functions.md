@@ -104,48 +104,70 @@ print(CollectionUtils.remove_all(a, b))
 
 # Using TimeUtils
 
-🚧 WIP
+The `TimeUtils` class provides various functions for working with units of time.
 
 ## `framerate_aware_lerp_weight(lambda, delta)`
 
-🚧 WIP
+Lerp functions are commonly misused by passing delta time (or some product of it) as the weight parameter. While not intuitive, this actually _creates_ a framerate-dependent lerp which will not be correct as the framerate changes. The correct way to make a framerate independent lerp [requires an exponential curve](https://www.gamedeveloper.com/programming/improved-lerp-smoothing-).
+
+This function makes the process simpler by hiding those details and simply returning a weight suitable for use with lerp.
+
+```gdscript
+func _physics_process(delta: float) -> void:
+	# Wrong
+	# velocity = velocity.lerp(Vector3.ZERO, delta)
+
+	# Correct
+	var rate: float = 1.0 # Adjust this to change the damping amount
+	velocity = velocity.lerp(Vector3.ZERO, TimeUtils.framerate_aware_lerp_weight(rate, delta))
+```
 
 ## `format_stopwatch(millis, full_precision)`
 
-🚧 WIP
+Formats the given number of milliseconds into stopwatch format with either centisecond or millisecond precision.
+
+```gdscript
+var millis: int = 217195
+
+# Prints 03:37:19
+print(TimeUtils.format_stopwatch(millis))
+
+# Prints 03:37:195
+print(TimeUtils.format_stopwatch(millis, true))
+```
 
 ## `minutes_to_millis(minutes)`
 
-🚧 WIP
+Converts the given number of minutes to milliseconds.
 
 ## `seconds_to_millis(seconds)`
 
-🚧 WIP
+Converts the given number of seconds to milliseconds.
 
 ## `minutes_to_centis(minutes)`
 
-🚧 WIP
+Converts the given number of minutes to centiseconds.
 
 ## `seconds_to_centis(seconds)`
 
-🚧 WIP
+Converts the given number of seconds to centiseconds.
 
 ## `millis_to_centis(millis)`
 
-🚧 WIP
+Converts the given number of milliseconds to centiseconds.
 
 ## `millis_to_minutes(millis)`
 
-🚧 WIP
+Converts the given number of milliseconds to minutes.
 
 ## `millis_to_seconds(millis)`
 
-🚧 WIP
+Converts the given number of milliseconds to seconds.
 
 ## `centis_to_minutes(centis)`
 
-🚧 WIP
+Converts the given number of centiseconds to minutes.
 
 ## `centis_to_seconds(centis)`
 
-🚧 WIP
+Converts the given number of centiseconds to seconds.
