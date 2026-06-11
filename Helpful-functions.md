@@ -11,24 +11,6 @@ Have you ever searched the Godot docs looking for a function and thinking "surel
 
 The `CollectionUtils` class provides supplemental functions for `Dictionary` and `Array`.
 
-## `get_or_create(dictionary, key, callable)`
-
-Performs the same function as `Dictionary.get_or_add(key, default)` but defers to a callable to produce the default value. This is ideal for situations where the default value requires initialization beyond its construction or should not be constructed when not required.
-
-```gdscript
-var _npcs: Dictionary[String, NonPlayerCharacter] = {}
-
-func _ready() -> void:
-	CollectionUtils.get_or_add(_npcs, "blacksmith", _spawn_blacksmith) # Invokes _spawn_blacksmith and stores the result
-	CollectionUtils.get_or_add(_npcs, "blacksmith", _spawn_blacksmith) # Returns the previously created blacksmith
-
-
-func _spawn_blacksmith() -> NonPlayerCharacter:
-	var npc: BlacksmithCharacter= BlacksmithCharacter.new()
-	add_child(npc)
-	return npc
-```
-
 ## `filterd(dictionary, filter)`
 
 Returns a copy of a dictionary with only the filtered entries remaining similar to `Array.filter`. Returning `true` from the `filter` callable will retain the key/value pair it was called with.
@@ -50,6 +32,24 @@ var egg_filter: Callable = func(key: Variant, _value: Variant) -> bool:
 print(CollectionUtils.filterd(items, egg_filter))
 ```
 
+## `get_or_create(dictionary, key, callable)`
+
+Performs the same function as `Dictionary.get_or_add(key, default)` but defers to a callable to produce the default value. This is ideal for situations where the default value requires initialization beyond its construction or should not be constructed when not required.
+
+```gdscript
+var _npcs: Dictionary[String, NonPlayerCharacter] = {}
+
+func _ready() -> void:
+	CollectionUtils.get_or_add(_npcs, "blacksmith", _spawn_blacksmith) # Invokes _spawn_blacksmith and stores the result
+	CollectionUtils.get_or_add(_npcs, "blacksmith", _spawn_blacksmith) # Returns the previously created blacksmith
+
+
+func _spawn_blacksmith() -> NonPlayerCharacter:
+	var npc: BlacksmithCharacter= BlacksmithCharacter.new()
+	add_child(npc)
+	return npc
+```
+
 ## `remove_all(a, b)`
 
 Removes all entries from the first array that are also in the second array.
@@ -63,38 +63,89 @@ print(CollectionUtils.remove_all(a, b))
 ```
 
 # Using NodeUtils
- 
+
 🚧 WIP
 
-* quit_gracefully
-* get_tree
-* connect_descendant_signal
-* focus_first_available
+## `connect_descendant_signal(node, type, signal_name, callable, flags)`
+
+🚧 WIP
+
+## `free_all_children(node)`
+
+🚧 WIP
+
+## `focus_first_available(node)`
+
+🚧 WIP
+
+## `get_tree()`
+
+🚧 WIP
+
+## `quit_gracefully(exit_code)`
+
+🚧 WIP
 
 # Using PhysicsUtils
 
 🚧 WIP
 
-* is_on_floor
+## `is_on_floor(max_floor_angle, state)`
+
+🚧 WIP
 
 # Using RandomUtils
 
 🚧 WIP
 
-* pick_random
+## `pick_random(rng, array)`
+
+🚧 WIP
 
 # Using TimeUtils
 
 🚧 WIP
 
-* framerate_aware_lerp_weight
-* minutes_to_millis
-* seconds_to_millis
-* minutes_to_centis
-* seconds_to_centis
-* millis_to_centis
-* millis_to_minutes
-* millis_to_seconds
-* centis_to_minutes
-* centis_to_seconds
-* format_stopwatch
+## `framerate_aware_lerp_weight(lambda, delta)`
+
+🚧 WIP
+
+## `format_stopwatch(millis, full_precision)`
+
+🚧 WIP
+
+## `minutes_to_millis(minutes)`
+
+🚧 WIP
+
+## `seconds_to_millis(seconds)`
+
+🚧 WIP
+
+## `minutes_to_centis(minutes)`
+
+🚧 WIP
+
+## `seconds_to_centis(seconds)`
+
+🚧 WIP
+
+## `millis_to_centis(millis)`
+
+🚧 WIP
+
+## `millis_to_minutes(millis)`
+
+🚧 WIP
+
+## `millis_to_seconds(millis)`
+
+🚧 WIP
+
+## `centis_to_minutes(centis)`
+
+🚧 WIP
+
+## `centis_to_seconds(centis)`
+
+🚧 WIP
