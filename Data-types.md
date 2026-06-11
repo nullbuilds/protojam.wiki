@@ -24,7 +24,30 @@ func _find_player() -> Node3D:
 
 # Using ObservableDictionary
 
-🚧 WIP
+`ObservableDictionary` performs the same function as Godot's `Dictionary` type but will invoke callbacks when values are added, removed, or changed. This is ideal inventories or other systems that need to perform some action when a dictionary is modified.
+
+> [!IMPORTANT]
+> Be aware that some functions, like `set`, have different names to avoid conflicts with `Object`.
+
+```gdscript
+func _ready() -> void:
+	var my_dictionary: ObservableDictionary = ObservableDictionary.new(_on_added, _on_removed, _on_changed)
+	my_dictionary.set_value("foo", 1) # Triggers _on_added
+	my_dictionary.set_value("foo", 2) # Triggers _on_changed
+	my_dictionary.erase("foo")        # Triggers _on_removed
+
+
+func _on_added(key: Variant, value: Variant) -> void:
+	print("Added %s: %s" % [key, value])
+
+
+func _on_removed(key: Variant, value: Variant) -> void:
+	print("Removed %s: %s" % [key, value])
+
+
+func _on_changed(key: Variant, new_value: Variant, old_value: Variant) -> void:
+	print("Changed %s from %s to %s" % [key, old_value, new_value])
+```
 
 # Examples
 
