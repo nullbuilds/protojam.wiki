@@ -11,7 +11,7 @@ Have you ever searched the Godot docs looking for a function and thinking "surel
 
 The `CollectionUtils` class provides supplemental functions for `Dictionary` and `Array`.
 
-## get_or_create(dictionary, key, callable)
+## `get_or_create(dictionary, key, callable)`
 
 Performs the same function as `Dictionary.get_or_add(key, default)` but defers to a callable to produce the default value. This is ideal for situations where the default value requires initialization beyond its construction or should not be constructed when not required.
 
@@ -29,14 +29,9 @@ func _spawn_blacksmith() -> NonPlayerCharacter:
 	return npc
 ```
 
-## filterd
+## `filterd(dictionary, filter)`
 
-Returns a copy of a dictionary with only the filtered entries.
-
-Similar to [method Array.filter]. The [param filter] receives the key and
-value for one entry as arguments and should return [code]true[/code] to
-retain the entry in the filtered dictionary or [code]false[/code] to
-exclude it.
+Returns a copy of a dictionary with only the filtered entries remaining similar to `Array.filter`. Returning `true` from the `filter` callable will retain the key/value pair it was called with.
 
 ```gdscript
 var items: Dictionary[StringName, int] = {
@@ -52,10 +47,20 @@ var egg_filter: Callable = func(key: Variant, _value: Variant) -> bool:
 
 
 # Prints { "bullet": 20, "herb": 0, "key": -1 }
-print(filterd(items, egg_filter))
+print(CollectionUtils.filterd(items, egg_filter))
 ```
 
-* remove_all
+## `remove_all(a, b)`
+
+Removes all entries from the first array that are also in the second array.
+
+```gdscript
+var a: Array[int] = [1, 2, 3, 4, 5]
+var b: Array[int] = [2, 4]
+
+# Prints [ 1, 3, 5 ]
+print(CollectionUtils.remove_all(a, b))
+```
 
 # Using NodeUtils
  
