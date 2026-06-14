@@ -20,3 +20,8 @@ Additionally, several license types commonly needed to properly credit 3rd-party
 | Creative Commons BY-SA 4.0 | cc_by_sa_4_0_license |
 | MIT | mit_license |
 | Open Font License 1.1 | ofl_1_1_license |
+
+> [!IMPORTANT]
+> Many licenses, like the OFL, require you to include the written text of the license with the game. Simply stating the license type as the resources above do is not always sufficient.
+> 
+> Always read the terms of the asset's resource to ensure you are compliant.
